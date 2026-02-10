@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación a San Valentín</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #ffe6e6;
+    color: #d63384;
+    padding: 50px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+.invitacion {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+button {
+    font-size: 1.2em;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#si {
+    background-color: #ff69b4;
+    color: white;
+}
+
+#no {
+    background-color: #ccc;
+    color: black;
+}
+
+#mensaje {
+    font-size: 1.5em;
+    margin-top: 20px;
+    display: none;
+}
+
+/* Animación corazones */
+@keyframes flotar {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>¡Invitación Especial!</h1>
+
+<div class="invitacion" id="invitacion">
+¿Quieres ser mi San Valentín el sábado 14 de febrero a las 4 pm en el Jardín Botánico? ¡Será un día inolvidable!
+</div>
+
+<button id="si">Sí</button>
+<button id="no">No</button>
+
+<div id="mensaje"></div>
+
+<script>
+let contadorNo = 0;
+
+const mensajes = [
+"¿Estás seguro?",
+"¿De verdad no?",
+"¡Piensa en las flores y el romanticismo!",
+"¡El Jardín Botánico nos espera!",
+"¡No me rompas el corazón!",
+"¡Por favor, di que sí!"
+];
+
+const siButton = document.getElementById('si');
+const noButton = document.getElementById('no');
+const invitacion = document.getElementById('invitacion');
+const mensaje = document.getElementById('mensaje');
+
+noButton.addEventListener('click', () => {
+    contadorNo++;
+
+    const nuevoTamano = 1.2 + (contadorNo * 0.2);
+    siButton.style.transform = `scale(${nuevoTamano})`;
+    siButton.style.fontSize = `${1.2 + (contadorNo * 0.1)}em`;
+
+    if (contadorNo < mensajes.length) {
+        invitacion.textContent = mensajes[contadorNo - 1];
+    } else {
+        invitacion.textContent = "¡Insisto! ¡Di que sí!";
+    }
+});
+
+siButton.addEventListener('click', () => {
+    siButton.style.display = 'none';
+    noButton.style.display = 'none';
+    invitacion.style.display = 'none';
+    mensaje.style.display = 'block';
+    mensaje.textContent = "¡Genial! Te espero el sábado 14 a las 4 pm en el Jardín Botánico. ¡Será mágico! ❤️";
+
+    iniciarCorazones();
+});
+
+/* ❤️ Corazones flotando */
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.innerHTML = "❤️";
+    corazon.style.position = "fixed";
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.top = window.innerHeight + "px";
+    corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+    corazon.style.animation = "flotar 3s linear forwards";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 3000);
+}
+
+function iniciarCorazones() {
+    setInterval(crearCorazon, 300);
+}
+</script>
+
+</body>
+</html>
